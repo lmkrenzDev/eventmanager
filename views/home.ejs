@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Manager</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            color: #222;
+        }
+
+        h1 {
+            margin-bottom: 0.25rem;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 700px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .day {
+            margin-bottom: 1.5rem;
+        }
+
+        .day h3 {
+            border-bottom: 2px solid #4a6cf7;
+            padding-bottom: 0.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event {
+            background: #f4f6ff;
+            border-radius: 6px;
+            padding: 0.6rem 0.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .event .meta {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            background: #fafafa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 1rem;
+        }
+
+        label {
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        input,
+        textarea {
+            padding: 0.4rem;
+            font: inherit;
+        }
+
+        button {
+            padding: 0.6rem;
+            background: #4a6cf7;
+            color: #fff;
+            border: 0;
+            border-radius: 4px;
+            cursor: pointer;
+            font: inherit;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #a00;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        .empty {
+            color: #777;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Event Manager</h1>
+    <p>All upcoming events at a glance.</p>
+
+    <% if (error) { %>
+    <div class="error"><%= error %></div>
+    <% } %>
+
+    <div class="layout">
+        <!-- Kalenderansicht: Events gruppiert nach Datum -->
+        <section id="eventList">
+            <h2>Events</h2>
+            <% if (events.length === 0) { %>
+            <p class="empty">No events yet. Add your first one!</p>
+            <% } else { %>
+            <% Object.keys(groupedEvents).forEach(function (date) { %>
+            <div class="day">
+                <h3><%= date %></h3>
+                <% groupedEvents[date].forEach(function (event) { %>
+                <div class="event">
+                    <strong><%= event.title %></strong>
+                    <div class="meta">
+                        <% if (event.time) { %><%= event.time %><% } %>
+                        <% if (event.location) { %> &middot; <%= event.location %><% } %>
+                    </div>
+                    <% if (event.description) { %>
+                    <div><%= event.description %></div>
+                    <% } %>
+                </div>
+                <% }); %>
+            </div>
+            <% }); %>
+            <% } %>
+        </section>
+
+        <!-- Formular zum Hinzufügen neuer Events -->
+        <section>
+            <h2>New event</h2>
+            <form action="/events" method="POST" id="eventForm">
+                <label>Title *
+                    <input type="text" name="title" required>
+                </label>
+                <label>Date *
+                    <input type="date" name="date" required>
+                </label>
+                <label>Time
+                    <input type="time" name="time">
+                </label>
+                <label>Location
+                    <input type="text" name="location">
+                </label>
+                <label>Description
+                    <textarea name="description" rows="3"></textarea>
+                </label>
+                <button type="submit">Add event</button>
+            </form>
+        </section>
+    </div>
+</body>
+
+</html>
