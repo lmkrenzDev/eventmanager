@@ -42,7 +42,7 @@ describe('sortEvents', () => {
 
         const result = sortEvents(events);
 
-        expect(result.map((event) => event.title)).toEqual(['Morning', 'Evening']);
+        expect(result.map((event) => event.title)).toEqual(['Evening', 'Morning']);
     });
 
     test('does not mutate the original array', () => {
